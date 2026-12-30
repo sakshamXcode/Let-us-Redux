@@ -16,6 +16,22 @@ The same store is kept in three versions, so you can read how Redux grew up:
 
 Deposits in euros or pounds are converted with live rates from a free exchange-rate API. That is the async example.
 
+## How it works
+
+Every change takes the same road.
+
+<a href=".github/flow.svg"><picture><source media="(max-width: 600px)" srcset=".github/flow-phone.svg"><img src=".github/flow.svg" width="100%" alt="How Let us Redux works: Deposit 100 €, then Not dollars, then Reducer, then Store, then New balance"></picture></a>
+
+<details><summary>The same steps in words, with the files that do them</summary>
+
+1. **Deposit 100 €.** A click on a button. <sub>you</sub> [`AccountOperations.js`](src/features/accounts/AccountOperations.js)
+2. **Not dollars?** A thunk asks for today’s rate. <sub>Thunk</sub> [`accountSlice.js`](src/features/accounts/accountSlice.js)
+3. **Reducer.** The only place that may change money. <sub>server</sub> [`accountSlice.js`](src/features/accounts/accountSlice.js)
+4. **Store.** One for accounts and customers. <sub>data</sub> [`store.js`](src/store.js)
+5. **New balance.** Only what changed is drawn again. <sub>screen</sub> [`BalanceDisplay.js`](src/features/accounts/BalanceDisplay.js) → step 1 (next click)
+
+</details>
+
 ## Run it
 
 ```bash
