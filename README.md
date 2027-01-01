@@ -16,11 +16,19 @@ The same store is kept in three versions, so you can read how Redux grew up:
 
 Deposits in euros or pounds are converted with live rates from a free exchange-rate API. That is the async example.
 
+## See it at work
+
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset=".github/film-phone-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset=".github/film-still.webp"><source media="(max-width: 600px)" srcset=".github/film-phone.webp"><img src=".github/film.webp" width="100%" alt="Let us Redux. What: A tiny bank in Redux: open an account, deposit, ask for a loan, pay in euros. Why: In a big app everybody can change everything. Redux leaves one door open, and this shows how. How: 1. Open an account. A name and an ID. They go into one store, not into the page. 2. Deposit 100 euros. The bank counts in dollars, so a thunk asks a server for today’s rate first. 3. One reducer changes the money. Only one place may touch the balance. Everything that shows it is drawn again."></picture>
+
+## Who it is for
+
+<picture><source media="(max-width: 600px)" srcset=".github/use-phone.svg"><img src=".github/use.svg" width="100%" alt="Who it is for. Somebody who starts with Redux and wants the smallest example that still does something. A developer who needs to see where a request belongs in Redux. A teacher who wants to show one change from click to screen."></picture>
+
 ## How it works
 
 Every change takes the same road.
 
-<a href=".github/flow.svg"><picture><source media="(max-width: 600px)" srcset=".github/flow-phone.svg"><img src=".github/flow.svg" width="100%" alt="How Let us Redux works: Deposit 100 €, then Not dollars, then Reducer, then Store, then New balance"></picture></a>
+<picture><source media="(max-width: 600px)" srcset=".github/flow-phone.svg"><img src=".github/flow.svg" width="100%" alt="How Let us Redux works: Deposit 100 €, then Not dollars, then Reducer, then Store, then New balance. One example, Deposit 100 euros: 1. Sam types 100 and picks EUR. 2. The bank counts in dollars. A thunk asks for today’s rate. 3. 100 € become $108.40, and the reducer adds it. 4. The store keeps the new balance. 5. $108.40 shows up in the corner. Nothing else is drawn again."></picture>
 
 <details><summary>The same steps in words, with the files that do them</summary>
 
